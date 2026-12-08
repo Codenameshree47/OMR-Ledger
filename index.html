@@ -1349,7 +1349,7 @@ const EXAMPLES = { expense: ['karak 200 baisa','petrol 5 and lunch 2.4 cash','Lu
 function capTitle(){ const v = cap._mode === 'voice', inc = cap._kind === 'income'; return (v ? 'Speak ' : 'Type ') + (inc ? 'income' : 'an expense'); }
 function openCapture(mode, kind){
   if (cap) return;
-  const voice = mode === 'voice' && !!SR;
+  const voice = mode === 'voice' && (useRecorder() || !!SR);
   cap = openSheet(`<div class="sheet-h"><h3 id="capTitle"></h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div id="capInput">
       <div class="kindseg" id="capKind"><button data-k="expense">${ico('receipt', 16)} Expense</button><button data-k="income" class="inc">${ico('wallet', 16)} Income</button></div>
@@ -1382,6 +1382,7 @@ function openCapture(mode, kind){
   cap.querySelector('#aiToggle').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); if (cfg.ai && !cfg.url) toast('Connect your Sheet in Settings first — AI runs there'); };
   if (voice){
     cap.querySelector('#micBtn').onclick = toggleListening;
+    if (useRecorder()) cap.querySelector('#capHint').textContent = 'Voice is read by AI on iPhone';
     toggleListening();   // start inside the same tap (iOS needs this)
   } else {
     if (mode === 'voice') toast('Voice isn’t supported in this browser — type instead, or use the 🎤 on your keyboard', null, null, 4500);
@@ -1393,7 +1394,7 @@ function openCapture(mode, kind){
   }
 }
 function setLive(t, ph){ if (!cap) return; const l = cap.querySelector('#live'); if (!l) return; l.textContent = t; l.classList.toggle('ph', !!ph); }
-function stopListening(){ if (rec) killRec(); }
+function stopListening(){ if (rec) killRec(); if (vrec) vrecCancel(); }
 function switchToTyping(){ const k = cap ? cap._kind : 'expense'; if (cap){ closeSheet(cap); } openCapture('type', k); }
 /* iOS Safari can hang on a second recognition session. So: start only inside a tap, one session at a time,
    always abort the old one, and use a watchdog that gives up if the mic never really starts. */
@@ -1407,6 +1408,7 @@ function killRec(){
 function micUi(on){ if (cap && cap._mode === 'voice'){ cap.querySelector('#micBtn').classList.toggle('on', on); cap.querySelector('#wave').classList.toggle('on', on && audioOn); } }
 function toggleListening(){
   if (!cap || cap._mode !== 'voice') return;
+  if (useRecorder()) return toggleRecorder();
   if (listening){ try{ rec && rec.stop(); }catch(e){ killRec(); micUi(false); } return; }
   if (recBusy){ setLive('One moment — tap the mic again', true); return; }
   recBusy = true; heard = ''; audioOn = false;
@@ -1445,14 +1447,97 @@ function toggleListening(){
   }catch(e){ killRec(); micUi(false); setLive('Mic didn’t start — tap the mic to try again', true); }
 }
 
-async function processText(text, source){
+/* ============ iPhone voice: record a clip and let Gemini read it ============
+   (Apple's speech engine in Safari stops returning words after the first use, so on iPhone we don't use it.) */
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const useRecorder = () => IS_IOS && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && !!window.MediaRecorder && !!cfg.url;
+let vrec = null;   // { stream, mr, chunks, ctx, an, raf, t0, spoke, lastLoud, cancelled }
+function vrecUi(on){ if (!cap || cap._mode !== 'voice') return; cap.querySelector('#micBtn').classList.toggle('on', on); cap.querySelector('#wave').classList.toggle('on', false); }
+function vrecBars(level){
+  if (!cap) return; const bars = cap.querySelectorAll('#wave i');
+  bars.forEach((b, i) => { const k = [0.5, 0.75, 0.9, 1, 0.9, 0.75, 0.5][i] || 0.6; b.style.height = Math.max(6, Math.min(34, 6 + level * 260 * k)) + 'px'; b.style.opacity = 1; });
+}
+function vrecRelease(){
+  if (!vrec) return;
+  cancelAnimationFrame(vrec.raf);
+  try{ vrec.stream.getTracks().forEach(t => t.stop()); }catch(e){}     // turns the orange mic dot off
+  try{ vrec.ctx && vrec.ctx.close(); }catch(e){}
+  if (cap) cap.querySelectorAll('#wave i').forEach(b => { b.style.height = ''; b.style.opacity = ''; });
+}
+function vrecCancel(){ if (!vrec) return; vrec.cancelled = true; try{ vrec.mr.state !== 'inactive' && vrec.mr.stop(); }catch(e){} vrecRelease(); vrec = null; vrecUi(false); }
+async function toggleRecorder(){
+  if (vrec){ if (vrec.mr.state === 'recording') vrec.mr.stop(); return; }   // second tap = done
+  let stream;
+  setLive('Starting mic…', true); vrecUi(true);
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch(e){
+    vrecUi(false);
+    setLive('Mic is blocked', true);
+    toast('Allow the microphone for this site, or type instead', 'Type', switchToTyping, 6000);
+    return;
+  }
+  if (!cap){ stream.getTracks().forEach(t => t.stop()); return; }
+  const mime = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+  const mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : undefined);
+  const v = vrec = { stream, mr, chunks: [], t0: Date.now(), spoke: false, lastLoud: 0, cancelled: false };
+  mr.ondataavailable = e => { if (e.data && e.data.size) v.chunks.push(e.data); };
+  mr.onstop = () => {
+    vrecRelease();
+    if (vrec === v) vrec = null;
+    vrecUi(false);
+    if (v.cancelled || !cap) return;
+    if (!v.spoke && Date.now() - v.t0 < 1500){ setLive('Tap the mic and speak', true); return; }
+    sendClip(new Blob(v.chunks, { type: mr.mimeType || mime || 'audio/mp4' }));
+  };
+  // level meter + auto-stop: stops 1.4 s after you finish talking, or after 12 s, or after 6 s of silence at the start
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    v.ctx = new AC(); const src = v.ctx.createMediaStreamSource(stream); v.an = v.ctx.createAnalyser(); v.an.fftSize = 512; src.connect(v.an);
+    const buf = new Float32Array(v.an.fftSize);
+    const tick = () => {
+      if (vrec !== v) return;
+      v.an.getFloatTimeDomainData(buf);
+      let sq = 0; for (let i = 0; i < buf.length; i++) sq += buf[i] * buf[i];
+      const rms = Math.sqrt(sq / buf.length), now = Date.now();
+      vrecBars(rms);
+      if (rms > 0.025){ v.spoke = true; v.lastLoud = now; }
+      if ((v.spoke && now - v.lastLoud > 1400) || now - v.t0 > 12000 || (!v.spoke && now - v.t0 > 6000)){ if (mr.state === 'recording') mr.stop(); return; }
+      v.raf = requestAnimationFrame(tick);
+    };
+    v.raf = requestAnimationFrame(tick);
+  }catch(e){ setTimeout(() => { if (vrec === v && mr.state === 'recording') mr.stop(); }, 8000); }
+  mr.start();
+  setLive('Listening… tap the mic when done', true);
+}
+function blobToB64(blob){ return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); }); }
+async function sendClip(blob){
+  if (!cap) return;
+  setLive('Reading your voice…', true);
+  cap.querySelector('#micBtn').disabled = true;
+  try{
+    const audio = await blobToB64(blob);
+    const j = await api('parseAudio', { audio, mime: blob.type, today: todayStr() }, 20000);
+    if (!cap) return;
+    const said = (j.transcript || '').trim();
+    if (!said && !(j.items || []).length){ setLive('Didn’t catch that — tap the mic and try again', true); return; }
+    setLive(said ? '“' + said + '”' : 'Got it', false);
+    await processText(said || (j.items[0] && j.items[0].description) || 'voice note', 'voice', j.items || []);
+  }catch(e){
+    if (!cap) return;
+    const msg = e.message === 'TIMEOUT' ? 'AI took too long' : isNetErr(e) ? 'No internet' : /AI key/i.test(e.message) ? 'Voice needs the AI key in your Sheet' : 'Couldn’t read the voice';
+    setLive(msg + ' — tap the mic to try again', true);
+    toast(msg + '. Type instead?', 'Type', switchToTyping, 6000);
+  }finally{ if (cap){ const b = cap.querySelector('#micBtn'); if (b) b.disabled = false; } }
+}
+
+async function processText(text, source, readyItems){
   text = String(text || '').trim();
   if (!text || !cap) return;
   inputSource = source || 'text';
   const today = todayStr();
-  let items = null, via = 'basic';
+  let items = readyItems && readyItems.length ? readyItems : null, via = items ? 'ai' : 'basic';
   const goBtn = cap.querySelector('#goBtn'); if (goBtn) goBtn.disabled = true;
-  if (cfg.ai && cfg.url && navigator.onLine){
+  if (!items && cfg.ai && cfg.url && navigator.onLine){
     cap.querySelector('#capHint').textContent = 'AI is reading it…';
     try{ items = (await api('parse', { text, today }, 8000)).items; via = 'ai'; }
     catch(e){ toast(e.message === 'TIMEOUT' ? 'AI took too long — used basic reader' : 'AI not available — used basic reader'); }
