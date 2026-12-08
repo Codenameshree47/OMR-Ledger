@@ -486,7 +486,9 @@ function wordsToDigits(s){
   return out.join(' ');
 }
 function normalize(text){
-  let s = ' ' + String(text).toLowerCase().replace(/[’']/g,'').replace(/[^\w.,;:&\s-]/g,' ') + ' ';
+  let s = ' ' + String(text).toLowerCase()
+    .replace(/\d+(?:\.\d+)?(?:\s*\+\s*\d+(?:\.\d+)?)+/g, m => String(r3(m.split('+').reduce((t, x) => t + parseFloat(x), 0))))   // 1.580 + 0.316 -> 1.896
+    .replace(/[’']/g,'').replace(/[^\w.,;:&\s-]/g,' ') + ' ';
   s = s.replace(/(\d),(\d{3})\b/g, '$1$2');               // 1,200 -> 1200
   s = wordsToDigits(s);
   s = ' ' + s + ' ';
@@ -610,9 +612,14 @@ function localParse(text, cats, today){
 }
 
 /* ============ backend ============ */
-async function api(action, data){
+async function api(action, data, timeoutMs){
   if (!cfg.url) throw new Error('NOCONFIG');
-  const res = await fetch(cfg.url, { method:'POST', body: JSON.stringify(Object.assign({ action, token: cfg.pin }, data || {})) });
+  const ctl = (timeoutMs && window.AbortController) ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+  let res;
+  try { res = await fetch(cfg.url, { method:'POST', body: JSON.stringify(Object.assign({ action, token: cfg.pin }, data || {})), signal: ctl ? ctl.signal : undefined }); }
+  catch(e){ if (e && e.name === 'AbortError') throw new Error('TIMEOUT'); throw e; }
+  finally { if (timer) clearTimeout(timer); }
   let j; try { j = await res.json(); } catch(e){ throw new Error('Backend did not reply with data — check the URL ends with /exec'); }
   if (!j.ok) throw new Error(j.error || 'Server error');
   return j;
@@ -1161,8 +1168,8 @@ async function processText(text, source){
   const goBtn = cap.querySelector('#goBtn'); if (goBtn) goBtn.disabled = true;
   if (cfg.ai && cfg.url && navigator.onLine){
     cap.querySelector('#capHint').textContent = 'AI is reading it…';
-    try{ items = (await api('parse', { text, today })).items; via = 'ai'; }
-    catch(e){ toast('AI not available — used basic reader'); }
+    try{ items = (await api('parse', { text, today }, 8000)).items; via = 'ai'; }
+    catch(e){ toast(e.message === 'TIMEOUT' ? 'AI took too long — used basic reader' : 'AI not available — used basic reader'); }
   }
   if (!cap) return;
   const basic = localParse(text, state.categories, today);
