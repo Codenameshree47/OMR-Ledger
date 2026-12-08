@@ -273,7 +273,7 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.6px}
 .pv.need{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
 .pv-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .pv-amt{flex:1;display:flex;align-items:baseline;gap:6px;min-width:0}
-.pv-amt span{font-size:13px;font-weight:700;color:var(--muted)}
+.pv-amt span{white-space:nowrap;font-size:13px;font-weight:700;color:var(--muted)}
 .pv-amt input{width:100%;min-width:0;border:0;background:transparent;outline:none;font-size:30px;font-weight:800;letter-spacing:-1px;padding:0}
 .pv-rm{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--bg2)}
 .pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -300,6 +300,56 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .typebar .kb{color:var(--mint)}}
 .typebar .ph{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--muted)}
 .typebar .eg{font-size:12px;font-weight:600;color:var(--muted);opacity:.7;white-space:nowrap}
+/* income */
+.hero-stats button{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left;color:#fff}
+.hero-stats button em{display:none;font-style:normal;font-size:12px;font-weight:700;margin-top:2px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.2);width:max-content}
+.hero-stats button.add b{display:none}
+.hero-stats button.add em{display:inline-block}
+.hero-borrow{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;opacity:.85}
+.row .a b.inc{color:var(--g1)}
+.row .a b.bor{color:var(--amber)}
+.kindseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--bg2);margin-bottom:14px}
+.kindseg button{height:38px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.kindseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.kindseg button.on.inc{color:var(--g1)}
+.kindseg.three{grid-template-columns:1fr 1fr 1fr;margin:12px 0 0}
+.iobars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.iobars .m{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.iobars .pair{display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center}
+.iobars .pair i{display:block;width:42%;max-width:14px;border-radius:6px 6px 3px 3px;min-height:3px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.iobars .m span{font-size:11px;color:var(--muted);font-weight:600}
+.leg2{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
+.leg2 span{display:flex;align-items:center;gap:6px}.leg2 i{width:9px;height:9px;border-radius:3px}
+/* payment chips */
+.paychips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.paychips .pc-l{width:100%;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:2px 4px 0}
+.paychips button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink2)}
+.paychips button i{width:9px;height:9px;border-radius:50%}
+.paychips button b{color:var(--amber);font-weight:700}
+.paychips button.on{background:var(--card);border-color:var(--g1);color:var(--ink);box-shadow:0 0 0 3px var(--g-soft)}
+.row .a b.tx{color:var(--muted)}
+/* credit cards on Home */
+.cc{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.cc .chipi{width:44px;height:30px;border-radius:8px;flex:none;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.cc .chipi::after{content:"";position:absolute;left:7px;top:9px;width:11px;height:9px;border-radius:2px;background:rgba(255,255,255,.55)}
+.cc .t{flex:1;min-width:0}
+.cc .t small{display:block;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .t b{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.cc .t span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc button{flex:none;height:36px;padding:0 14px;border-radius:11px;background:var(--g-soft);color:var(--g2);font-size:12.5px;font-weight:700}
+:root[data-theme="dark"] .cc button{color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cc button{color:var(--mint)}}
+.cardrow{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-top:1px solid var(--line)}
+.cardrow:first-child{border-top:0}
+.cardrow .dotb{width:22px;height:22px;border-radius:7px;flex:none;border:2px solid rgba(255,255,255,.6);box-shadow:0 0 0 1px var(--line)}
+.cardrow input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15.5px;font-weight:600}
+.cardrow .mini{display:inline-flex;align-items:center;flex:none;height:30px;padding:0 9px;border-radius:9px;font-size:11.5px;font-weight:700;background:var(--bg2);color:var(--muted)}
+.cardrow .mini.on{background:var(--g-soft);color:var(--g2)}
+.cardrow .star{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;color:var(--muted);opacity:.45;background:var(--bg2)}
+.cardrow .star.on{opacity:1}
+.cardrow .star.on{color:#e0a100;background:var(--amber-soft)}
+.cardrow .del{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--muted)}
+.addcard{display:flex;align-items:center;gap:8px;width:100%;padding:13px 16px;border-top:1px solid var(--line);font-weight:700;color:var(--g2);font-size:14px}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%) translateY(16px);opacity:0;visibility:hidden;
   width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);padding:12px 14px 12px 16px;border-radius:16px;font-size:14px;font-weight:600;
@@ -353,12 +403,15 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
       <span class="hero-chip" id="heroChip">Start logging to see trends</span>
       <div class="hero-stats num">
         <div><span>Daily avg</span><b id="hDaily">0.000</b></div>
-        <div><span>Entries</span><b id="hCount">0</b></div>
-        <div><span>Top</span><b id="hTop">—</b></div>
+        <button id="hEarnBox"><span>Earned</span><b id="hEarn">—</b><em>＋ Add</em></button>
+        <div><span id="hSavedLbl">Saved</span><b id="hSaved">—</b></div>
       </div>
+      <div class="hero-borrow hide" id="hBorrow"></div>
     </section>
 
     <button class="typebar" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
+
+    <section id="ccBox"></section>
 
     <section class="card" id="homeDonut"></section>
 
@@ -376,6 +429,7 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
         <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select>
       </label>
     </div>
+    <div class="kindseg three" id="actKind"><button data-k="all">All</button><button data-k="expense">Expenses</button><button data-k="income" class="inc">Income</button></div>
     <div class="chips" id="catChips"></div>
     <div class="sumbar"><b class="num" id="actTotal">0.000</b><span id="actCount">0 entries</span></div>
     <div id="actList"></div>
@@ -437,12 +491,16 @@ const DEFAULT_CATS = [
   ['Travel','Variable','flight, air ticket, hotel, visa, trip, holiday, airbnb'],
   ['Education','Variable','course, book, exam, pmp, training, udemy'],
   ['Gifts & social','Variable','gift, party, donation, charity, wedding'],
-  ['Other','Variable','']
+  ['Other','Variable',''],
+  ['Salary','Income','salary, payroll, wage, wages, pay day'], ['Bonus','Income','bonus, incentive, arrears'], ['Sold item','Income','sold, selling, sale of'],
+  ['Refund / cashback','Income','refund, cashback, cash back, reimbursement, reimbursed'], ['Gift received','Income','gift received, received gift, eidi'],
+  ['Interest / profit','Income','interest, profit, dividend, fd interest'], ['Borrowed','Income','borrowed, borrow, loan from, took loan, lent me'], ['Other income','Income','received, income, credited, got money']
 ].map(c => ({ name:c[0], type:c[1], keywords:c[2].split(',').map(s=>s.trim()).filter(Boolean), budget:0 }));
 const COLORS = ['#0d8a63','#3d7be0','#e8833a','#8a5cd6','#14a3b8','#e0507a','#d9a21b','#2f9e4f','#5c6ac4','#c2410c','#0891b2','#a16207','#64748b','#9d4edd','#65a30d','#8b9a92'];
 
 const cache = LS.get('ol.cache', null);
-if (cache){ state.expenses = cache.expenses || []; state.categories = cache.categories || []; }
+state.cards = [];
+if (cache){ state.expenses = cache.expenses || []; state.categories = cache.categories || []; state.cards = cache.cards || []; }
 if (!state.categories.length) state.categories = DEFAULT_CATS;
 
 /* ============ date + number helpers ============ */
@@ -525,7 +583,11 @@ const EXTRA_KW = {
   'Insurance': 'dhofar insurance, takaful, premium',
   'Travel': 'oman air, salam air, salamair, indigo, air india, emirates, flydubai, booking com, agoda, luggage, baggage, border fee, airport',
   'Education': 'kindle, coursera, certification, exam fee, pmi, tuition, stationery, notebook',
-  'Gifts & social': 'cinema, movie, vox, novo, bowling, outing, birthday, treat, eid, diwali'
+  'Gifts & social': 'cinema, movie, vox, novo, bowling, outing, birthday, treat, eid, diwali',
+  'Salary': 'salary credited, got salary, paycheck, pay check, monthly pay',
+  'Sold item': 'sold my, sold old, sold the, sale proceeds',
+  'Borrowed': 'borrowed from, took from, credit from, lent me',
+  'Refund / cashback': 'refunded, money back, returned item'
 };
 function guessCategory(text, cats){
   const s = ' ' + text.toLowerCase() + ' ';
@@ -584,9 +646,8 @@ function parseSegment(seg, cats, today){
   if (/\bday before yesterday\b/.test(s)){ date = addDays(today,-2); s = s.replace(/\bday before yesterday\b/,' '); }
   else if (/\byesterday\b/.test(s)){ date = addDays(today,-1); s = s.replace(/\byesterday\b/,' '); }
   else { const fd = findDate(s, today); if (fd){ date = fd.date; s = s.replace(fd.cut, ' '); } }
-  let payment = '';
-  if (/\b(credit card|debit card|card|visa|mastercard|apple pay|online)\b/.test(s)) payment = 'Card';
-  else if (/\bcash\b/.test(s)) payment = 'Cash';
+  const pd = detectPay(s); let payment = pd.name;
+  if (pd.word) s = s.replace(new RegExp('\\b(?:by|with|via|using|paid|on|in)?\\s*' + reEsc(pd.word) + '\\b', 'g'), ' ');
   s = s.replace(/\b(?:by|with|via|using|paid|in)?\s*(?:credit card|debit card|card|visa|mastercard|apple pay|cash)\b/g,' ');
   const nums = [...s.matchAll(/(\d+(?:\.\d+)?)(\s*(?:omr|rials?|riyals?|ro)\b)?/g)];
   let amount = 0;
@@ -625,7 +686,7 @@ async function api(action, data, timeoutMs){
   return j;
 }
 const isNetErr = e => e && (e.name === 'TypeError' || /network|fetch|load failed/i.test(e.message));
-function saveCache(){ LS.set('ol.cache', { expenses: state.expenses, categories: state.categories, at: Date.now() }); }
+function saveCache(){ LS.set('ol.cache', { expenses: state.expenses, categories: state.categories, cards: state.cards, at: Date.now() }); }
 function savePending(){ LS.set('ol.pending', state.pending); }
 
 function setSync(kind, txt){
@@ -644,7 +705,7 @@ async function loadAll(){
   try{
     await flushPending();
     const j = await api('list');
-    state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS;
+    state.expenses = j.expenses; state.categories = j.categories.length ? j.categories : DEFAULT_CATS; if (Array.isArray(j.cards)) state.cards = j.cards;
     saveCache(); state.online = true; syncLabel(); render();
   }catch(e){
     if (isNetErr(e)){ state.online = false; syncLabel(); }
@@ -696,13 +757,26 @@ const ICONS = {
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
   kb:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  loan:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9.5V15h5.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
   receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'
 };
 const ico = (n, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ICONS.dots}</svg>`;
 const CAT_ICON = { 'Rent':'home', 'Utilities':'zap', 'Groceries':'cart', 'Food & dining':'food', 'Transport':'fuel', 'Car':'car', 'Health & fitness':'heart',
   'Personal care':'sparkle', 'Shopping':'bag', 'Subscriptions':'repeat', 'Family support':'users', 'Insurance':'shield', 'Travel':'plane',
-  'Education':'book', 'Gifts & social':'gift', 'Other':'dots' };
-function catColor(name){ const i = state.categories.findIndex(c => c.name === name); return COLORS[(i < 0 ? COLORS.length - 1 : i) % COLORS.length]; }
+  'Education':'book', 'Gifts & social':'gift', 'Other':'dots',
+  'Salary':'wallet', 'Bonus':'star', 'Sold item':'tag', 'Refund / cashback':'undo', 'Gift received':'gift', 'Interest / profit':'trendUp', 'Borrowed':'loan', 'Other income':'plus' };
+const INC_COLORS = { 'Salary':'#16a34a', 'Bonus':'#0ea5e9', 'Sold item':'#a855f7', 'Refund / cashback':'#f59e0b', 'Gift received':'#ec4899', 'Interest / profit':'#14b8a6', 'Borrowed':'#d97706', 'Other income':'#64748b' };
+function catColor(name){
+  if (INC_COLORS[name]) return INC_COLORS[name];
+  const exp = state.categories.filter(c => c.type !== 'Income'); const i = exp.findIndex(c => c.name === name);
+  return COLORS[(i < 0 ? COLORS.length - 1 : i) % COLORS.length];
+}
+function catColorOld(name){ const i = state.categories.findIndex(c => c.name === name); return COLORS[(i < 0 ? COLORS.length - 1 : i) % COLORS.length]; }
 function ctile(name, size = 44){
   const c = catColor(name);
   return `<span class="ctile" style="width:${size}px;height:${size}px;background:${c}1f;color:${c}">${ico(CAT_ICON[name] || 'dots', Math.round(size * .45))}</span>`;
@@ -712,6 +786,45 @@ function ctile(name, size = 44){
 const typeOf = name => (state.categories.find(c => c.name === name) || {}).type || 'Variable';
 const monthRange = (y, m) => { const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return [`${y}-${pad(m+1)}-01`, `${y}-${pad(m+1)}-${pad(last)}`]; };
 const inRange = (a, b) => state.expenses.filter(e => e.date >= a && e.date <= b);
+const isInc = e => e.kind === 'income';
+const isBorrow = e => isInc(e) && e.category === 'Borrowed';
+const isTx = e => e.kind === 'transfer';
+const isExp = e => !isInc(e) && !isTx(e);
+const spendIn = (a, b) => inRange(a, b).filter(isExp);
+/* ---- payment methods ---- */
+const CASH = { name: 'Cash', color: '#b08a2e', type: 'cash' };
+const DEFAULT_CARDS = [{ name: 'Bank Muscat Debit', isDefault: true, color: '#0d8a63', type: 'debit', keywords: ['debit', 'debit card'] },
+  { name: 'Bank Muscat Credit', isDefault: false, color: '#3d7be0', type: 'credit', keywords: ['credit', 'credit card'] }];
+const CARD_COLORS = ['#0d8a63','#3d7be0','#e8833a','#8a5cd6','#e0507a','#14a3b8','#d9a21b','#64748b'];
+const cardList = () => state.cards && state.cards.length ? state.cards : DEFAULT_CARDS;
+const payMethods = () => cardList().concat([CASH]);
+const defaultPay = () => (cardList().find(c => c.isDefault) || cardList()[0] || CASH).name;
+const payLabel = p => !p ? '' : p === 'Card' ? defaultPay() : p;
+const payColor = p => (payMethods().find(c => c.name === payLabel(p)) || { color: '#8b9a92' }).color;
+function cardWords(c){
+  const n = c.name.toLowerCase(), w = [n].concat(c.keywords || []);
+  if (c.type === 'credit') w.push('credit card', 'credit');
+  if (/debit/.test(n)) w.push('debit card', 'debit');
+  return [...new Set(w.filter(Boolean))];
+}
+function detectPay(text){
+  const s = ' ' + String(text).toLowerCase() + ' ';
+  let name = '', word = '';
+  for (const c of cardList()) for (const k of cardWords(c))
+    if (k.length > word.length && new RegExp('\\b' + reEsc(k) + '\\b').test(s)){ name = c.name; word = k; }
+  if (!name && /\bcash\b/.test(s)){ name = 'Cash'; word = 'cash'; }
+  if (!name && /\b(card|visa|mastercard|apple pay|online)\b/.test(s)) name = defaultPay();
+  return { name, word };
+}
+function cardOutstanding(name){
+  let spent = 0, paid = 0;
+  state.expenses.forEach(e => { if (isExp(e) && payLabel(e.payment) === name) spent += e.amount; if (isTx(e) && e.payment === name) paid += e.amount; });
+  return r3(spent - paid);
+}
+const earnIn = (a, b) => inRange(a, b).filter(e => isInc(e) && !isBorrow(e));
+const borrowIn = (a, b) => inRange(a, b).filter(isBorrow);
+const catsOf = kind => state.categories.filter(c => (c.type === 'Income') === (kind === 'income'));
+const kindOfCat = name => typeOf(name) === 'Income' ? 'income' : 'expense';
 const sum = list => list.reduce((s, e) => s + e.amount, 0);
 const shortDate = d => new Date(toUTC(d)).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' });
 const dayLabel = d => d === todayStr() ? 'Today' : d === addDays(todayStr(), -1) ? 'Yesterday' :
@@ -742,7 +855,7 @@ function animateNumber(el, to, decimals, ms){
 Object.assign(state, {
   tab: 'home', loading: false,
   hy: 0, hm: 0,                                            // home month
-  act: { q: '', sort: 'new', from: '', to: '', preset: 'month', cat: '' },
+  act: { q: '', sort: 'new', from: '', to: '', preset: 'month', cat: '', kind: 'all' },
   ins: { view: 'month', y: 0, m: 0 }
 });
 
@@ -754,7 +867,7 @@ function rowHtml(e, sub){
       ${ctile(e.category)}
       <span class="t"><div class="d">${esc(e.description || e.category)}</div>
         <div class="c">${sub}${e._pending ? '<span class="tag pend">waiting</span>' : ''}</div></span>
-      <span class="a"><b class="num">${fmt(e.amount)}</b><small>${esc(e.payment || '')}</small></span>
+      <span class="a"><b class="num ${isInc(e) ? (isBorrow(e) ? 'bor' : 'inc') : isTx(e) ? 'tx' : ''}">${isInc(e) ? '+' : isTx(e) ? '↔ ' : ''}${fmt(e.amount)}</b><small>${isBorrow(e) ? 'to repay' : isInc(e) ? 'Income' : isTx(e) ? 'Card payment' : esc(payLabel(e.payment))}</small></span>
     </button></div>`;
 }
 function wireRows(box){
@@ -821,7 +934,7 @@ function renderHome(){
   const [a, b] = monthRange(state.hy, state.hm);
   const isCur = todayStr().slice(0, 7) === a.slice(0, 7);
   $('heroLbl').textContent = isCur ? 'Spent this month' : `Spent in ${MONTHS_L[state.hm]} ${state.hy}`;
-  const list = inRange(a, b), total = sum(list);
+  const list = spendIn(a, b), total = sum(list);
   animateNumber($('heroBig'), total, 'split');
   $('heroDec').textContent = '.' + fmt(total).split('.')[1];
   // compare with the same days of last month
@@ -829,7 +942,7 @@ function renderHome(){
   const [pa, pb] = monthRange(py, pm);
   const cutDay = isCur ? Number(todayStr().slice(8)) : 31;
   const prevEnd = `${pb.slice(0, 8)}${pad(Math.min(cutDay, Number(pb.slice(8))))}`;
-  const prev = sum(inRange(pa, prevEnd));
+  const prev = sum(spendIn(pa, prevEnd));
   const chip = $('heroChip');
   if (prev > 0 && total > 0){
     const pct = Math.round((total - prev) / prev * 100);
@@ -837,10 +950,15 @@ function renderHome(){
   } else chip.textContent = list.length ? 'First month logged — trends start next month' : 'Tap the mic to log your first expense';
   const days = daysCovered(list, a, b);
   $('hDaily').textContent = days ? fmt(total / days) : '0.000';
-  $('hCount').textContent = list.length;
-  const cats = byCategory(list);
-  $('hTop').textContent = cats.length ? cats[0][0] : '—';
+  const earned = sum(earnIn(a, b)), borrowed = sum(borrowIn(a, b)), saved = earned - total;
+  $('hEarn').textContent = earned ? fmt(earned) : '—';
+  $('hSaved').textContent = earned ? (saved < 0 ? '−' : '') + fmt(Math.abs(saved)) : '—';
+  $('hSavedLbl').textContent = earned ? (saved < 0 ? 'Overspent' : `Saved · ${Math.round(saved / earned * 100)}%`) : 'Saved';
+  $('hEarnBox').classList.toggle('add', !earned);
+  $('hBorrow').classList.toggle('hide', !borrowed);
+  $('hBorrow').innerHTML = `${ico('loan', 14, 2.2)} Borrowed ${fmt(borrowed)} — not counted as earnings`;
 
+  renderCC();
   const dn = $('homeDonut');
   if (state.loading && !state.expenses.length){
     dn.innerHTML = `<div class="donut-wrap"><div class="sk" style="width:140px;height:140px;border-radius:50%"></div><div style="flex:1;display:grid;gap:10px">${'<div class="sk" style="height:14px"></div>'.repeat(4)}</div></div>`;
@@ -883,7 +1001,9 @@ function actRangeLabel(){
 }
 function renderActivity(){
   const A = state.act, [a, b] = actRange();
-  const base = inRange(a, b);
+  const all = inRange(a, b);
+  const base = A.kind === 'all' ? all : all.filter(e => A.kind === 'income' ? isInc(e) : isExp(e));
+  $('actKind').querySelectorAll('[data-k]').forEach(x => { x.classList.toggle('on', x.dataset.k === A.kind); x.onclick = () => { A.kind = x.dataset.k; A.cat = ''; renderActivity(); }; });
   $('rangeTxt').textContent = actRangeLabel();
   $('rangeBtn').classList.toggle('on', A.preset !== 'month');
   $('sortTxt').textContent = { new:'Newest', old:'Oldest', high:'Highest', low:'Lowest' }[A.sort];
@@ -899,11 +1019,15 @@ function renderActivity(){
   let list = base;
   if (A.cat) list = list.filter(e => e.category === A.cat);
   if (q) list = list.filter(e => [e.description, e.category, e.payment, e.raw, fmt(e.amount), String(e.amount)].join(' ').toLowerCase().includes(q));
-  animateNumber($('actTotal'), sum(list), 3, 400);
-  $('actCount').textContent = `${list.length} ${list.length === 1 ? 'entry' : 'entries'}`;
+  const spentL = sum(list.filter(isExp)), earnL = sum(list.filter(e => isInc(e) && !isBorrow(e))), borL = sum(list.filter(isBorrow));
+  const showInc = A.kind === 'income';
+  animateNumber($('actTotal'), showInc ? earnL + borL : spentL, 3, 400);
+  $('actTotal').style.color = showInc ? 'var(--g1)' : '';
+  $('actCount').textContent = `${list.length} ${list.length === 1 ? 'entry' : 'entries'}` +
+    (A.kind === 'all' && earnL ? ` · +${fmt(earnL)} earned` : '') + (borL && A.kind !== 'expense' ? ` · ${fmt(borL)} borrowed` : '');
 
   const box = $('actList');
-  if (!list.length){ box.innerHTML = `<div class="card">${emptyHtml(base.length ? 'No matches' : 'No expenses here', base.length ? 'Try another search or filter' : 'Pick another date range')}</div>`; return; }
+  if (!list.length){ box.innerHTML = `<div class="card">${emptyHtml(base.length ? 'No matches' : 'Nothing here', base.length ? 'Try another search or filter' : 'Pick another date range')}</div>`; return; }
   const byNew = (x, y) => y.date.localeCompare(x.date) || String(y.created || '').localeCompare(String(x.created || ''));
   if (A.sort === 'high' || A.sort === 'low'){
     const s = list.slice().sort((x, y) => A.sort === 'high' ? y.amount - x.amount || byNew(x, y) : x.amount - y.amount || byNew(x, y));
@@ -913,7 +1037,8 @@ function renderActivity(){
     const days = Object.keys(g).sort(); if (A.sort === 'new') days.reverse();
     box.innerHTML = days.map(d => {
       const it = g[d].slice().sort(byNew); if (A.sort === 'old') it.reverse();
-      return `<div class="day-h"><span>${dayLabel(d)}</span><span class="num">${fmt(sum(it))}</span></div>
+      const dSpent = sum(it.filter(isExp)), dIn = sum(it.filter(isInc));
+      return `<div class="day-h"><span>${dayLabel(d)}</span><span class="num">${dSpent ? fmt(dSpent) : ''}${dSpent && dIn ? ' · ' : ''}${dIn ? `<span style="color:var(--g1)">+${fmt(dIn)}</span>` : ''}</span></div>
         <div class="card list" style="margin-top:0">${it.map(e => rowHtml(e, esc(e.category))).join('')}</div>`;
     }).join('');
   }
@@ -943,19 +1068,33 @@ function renderInsights(){
   $('iMonth').className = I.view === 'month' ? 'on' : ''; $('iYear').className = I.view === 'year' ? 'on' : '';
   $('iTitle').textContent = I.view === 'year' ? String(I.y) : `${MONTHS[I.m]} ${I.y}`;
   const [a, b] = I.view === 'year' ? [`${I.y}-01-01`, `${I.y}-12-31`] : monthRange(I.y, I.m);
-  const list = inRange(a, b), total = sum(list), days = daysCovered(list, a, b);
+  const list = spendIn(a, b), total = sum(list), days = daysCovered(list, a, b);
+  const earned = sum(earnIn(a, b)), borrowed = sum(borrowIn(a, b)), saved = earned - total;
   // previous period
   const [pa, pb] = I.view === 'year' ? [`${I.y-1}-01-01`, `${I.y-1}-12-31`] : (I.m === 0 ? monthRange(I.y - 1, 11) : monthRange(I.y, I.m - 1));
-  const prev = sum(inRange(pa, pb));
+  const prev = sum(spendIn(pa, pb));
   const pct = prev > 0 ? Math.round((total - prev) / prev * 100) : null;
   let html = `<div class="kpis">
     <div class="kpi"><span>Total spent</span><b class="num">${fmt(total)}</b>${pct === null ? '<small class="muted">no earlier data</small>' : `<small class="${pct > 0 ? 'up' : 'down'}">${pct > 0 ? '▲' : '▼'} ${Math.abs(pct)}% vs ${I.view === 'year' ? I.y - 1 : MONTHS[I.m === 0 ? 11 : I.m - 1]}</small>`}</div>
     <div class="kpi"><span>Daily average</span><b class="num">${days ? fmt(total / days) : '0.000'}</b><small class="muted">${days ? `over ${days} day${days > 1 ? 's' : ''}` : '—'}</small></div>
+    <div class="kpi"><span>Earned</span><b class="num" style="color:var(--g1)">${earned ? '+' + fmt(earned) : '—'}</b><small class="muted">${borrowed ? `+ ${fmt(borrowed)} borrowed (not counted)` : 'salary, sales, refunds…'}</small></div>
+    <div class="kpi"><span>${earned && saved < 0 ? 'Overspent' : 'Saved'}</span><b class="num ${earned && saved < 0 ? 'up' : ''}">${earned ? fmt(Math.abs(saved)) : '—'}</b><small class="${earned ? (saved < 0 ? 'up' : 'down') : 'muted'}">${earned ? `${Math.round(saved / earned * 100)}% savings rate` : 'add income to see this'}</small></div>
   </div>`;
+  // income vs spending
+  const io = [];
+  const span = I.view === 'year' ? 12 : 6;
+  for (let k = span - 1; k >= 0; k--){
+    let y = I.y, m = I.view === 'year' ? 11 - k : I.m - k; while (m < 0){ m += 12; y--; }
+    const [x, z] = monthRange(y, m); io.push({ l: I.view === 'year' ? MONTHS[m][0] : MONTHS[m], s: sum(spendIn(x, z)), e: sum(earnIn(x, z)) });
+  }
+  const iomx = Math.max(...io.map(x => Math.max(x.s, x.e)), 1);
+  if (io.some(x => x.e > 0)) html += `<div class="card"><div class="card-head"><h3>Income vs spending</h3><span class="sub">${I.view === 'year' ? 'by month' : 'last 6 months'}</span></div>
+    <div class="iobars">${io.map(x => `<div class="m"><div class="pair"><i style="height:${x.e / iomx * 100}%;background:var(--g1)"></i><i style="height:${x.s / iomx * 100}%;background:var(--ink2);opacity:.35"></i></div><span>${x.l}</span></div>`).join('')}</div>
+    <div class="leg2"><span><i style="background:var(--g1)"></i>Earned</span><span><i style="background:var(--ink2);opacity:.35"></i>Spent</span></div></div>`;
   // trend
   const bars = [];
-  if (I.view === 'year') for (let m = 0; m < 12; m++){ const [x, y] = monthRange(I.y, m); bars.push({ l: MONTHS[m][0], v: sum(inRange(x, y)), cur: m === new Date().getMonth() && I.y === new Date().getFullYear() }); }
-  else for (let k = 5; k >= 0; k--){ let y = I.y, m = I.m - k; while (m < 0){ m += 12; y--; } const [x, z] = monthRange(y, m); bars.push({ l: MONTHS[m], v: sum(inRange(x, z)), cur: k === 0 }); }
+  if (I.view === 'year') for (let m = 0; m < 12; m++){ const [x, y] = monthRange(I.y, m); bars.push({ l: MONTHS[m][0], v: sum(spendIn(x, y)), cur: m === new Date().getMonth() && I.y === new Date().getFullYear() }); }
+  else for (let k = 5; k >= 0; k--){ let y = I.y, m = I.m - k; while (m < 0){ m += 12; y--; } const [x, z] = monthRange(y, m); bars.push({ l: MONTHS[m], v: sum(spendIn(x, z)), cur: k === 0 }); }
   const mx = Math.max(...bars.map(x => x.v), 1);
   html += `<div class="card"><div class="card-head"><h3>Spending trend</h3><span class="sub">${I.view === 'year' ? 'by month' : 'last 6 months'}</span></div>
     <div class="trend">${bars.map(x => `<div class="m ${x.cur ? 'cur' : ''}">${x.cur && x.v ? `<em class="num">${fmt0(x.v)}</em>` : ''}<i style="height:${Math.max(4, x.v / mx * 100)}%"></i><span>${x.l}</span></div>`).join('')}</div></div>`;
@@ -969,11 +1108,12 @@ function renderInsights(){
       return `<div class="cbar">${ctile(n, 38)}<div class="mid"><div class="top"><span>${esc(n)}</span><span class="num ${over ? 'over' : ''}">${fmt(v)}${budget ? `<span class="muted"> / ${fmt0(budget)}</span>` : ''}</span></div>
         <div class="track"><div class="fill" style="width:${(w * 100).toFixed(1)}%;background:${over ? 'var(--red)' : catColor(n)}"></div></div></div></div>`;
     }).join('')}</div></div>`;
-  // card vs cash
-  const pay = { Card: 0, Cash: 0, '': 0 }; list.forEach(e => pay[e.payment || ''] += e.amount);
-  html += `<div class="card"><div class="card-head"><h3>Card vs cash</h3></div>
-    <div class="split"><i style="width:${pay.Card / total * 100}%;background:var(--g2)"></i><i style="width:${pay.Cash / total * 100}%;background:var(--mint)"></i><i style="width:${pay[''] / total * 100}%;background:var(--line)"></i></div>
-    <div class="splitlbl num"><span><i class="sw" style="background:var(--g2)"></i>Card ${fmt(pay.Card)}</span><span><i class="sw" style="background:var(--mint)"></i>Cash ${fmt(pay.Cash)}</span></div></div>`;
+  // by payment method
+  const pay = {}; list.forEach(e => { const k = payLabel(e.payment) || 'Not set'; pay[k] = (pay[k] || 0) + e.amount; });
+  const pays = Object.entries(pay).sort((x, y) => y[1] - x[1]);
+  html += `<div class="card"><div class="card-head"><h3>By payment method</h3></div>
+    <div class="split">${pays.map(([n, v]) => `<i style="width:${v / total * 100}%;background:${payColor(n)}"></i>`).join('')}</div>
+    ${pays.map(([n, v]) => `<div class="splitlbl num" style="margin-top:8px"><span><i class="sw" style="background:${payColor(n)}"></i>${esc(n)}</span><span>${fmt(v)} <span class="muted">${Math.round(v / total * 100)}%</span></span></div>`).join('')}</div>`;
   // top items
   const items = {}; list.forEach(e => { const k = (e.description || e.category).toLowerCase(); items[k] = items[k] || { n: e.description || e.category, c: e.category, v: 0, k: 0 }; items[k].v += e.amount; items[k].k++; });
   html += `<div class="card list"><div class="card-head" style="padding:10px 10px 0"><h3>Top items</h3></div>` +
@@ -983,11 +1123,11 @@ function renderInsights(){
   $('insBody').querySelectorAll('[data-cat]').forEach(el => el.addEventListener('click', () => {
     Object.assign(state.act, { cat: el.getAttribute('data-cat'), preset: 'custom', from: a, to: b }); go('activity');
   }));
-  $('csvBtn').onclick = () => downloadCSV(list, I.view === 'year' ? String(I.y) : `${I.y}-${pad(I.m + 1)}`);
+  $('csvBtn').onclick = () => downloadCSV(inRange(a, b), I.view === 'year' ? String(I.y) : `${I.y}-${pad(I.m + 1)}`);
 }
 function downloadCSV(list, stem){
-  const rows = [['Date','Amount (OMR)','Category','Type','Description','Payment','Spoken text']]
-    .concat(list.slice().sort((x, y) => x.date.localeCompare(y.date)).map(e => [e.date, e.amount.toFixed(3), e.category, typeOf(e.category), e.description, e.payment, e.raw || '']));
+  const rows = [['Date','Kind','Amount (OMR)','Category','Type','Description','Payment','Spoken text']]
+    .concat(list.slice().sort((x, y) => x.date.localeCompare(y.date)).map(e => [e.date, isInc(e) ? 'Income' : isTx(e) ? 'Card payment' : 'Expense', e.amount.toFixed(3), e.category, typeOf(e.category), e.description, payLabel(e.payment), e.raw || '']));
   const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
@@ -1018,6 +1158,8 @@ function renderSettings(){
       <div class="srow"><span>AI reading on by default</span><label class="toggle"><input type="checkbox" id="sAi" ${cfg.ai ? 'checked' : ''}></label></div>
     </div>
 
+    ${cardsSection()}
+
     <div class="group-t">Appearance</div>
     <div class="group"><div class="srow"><span>Colour</span>
       <div class="swatches" id="sAccent">
@@ -1047,7 +1189,98 @@ function renderSettings(){
   $('sLang').onchange = e => { cfg.lang = e.target.value; LS.set('ol.cfg', cfg); };
   $('sAi').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); };
   $('sAccent').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { setAccent(b.dataset.a); renderSettings(); });
+  wireCards();
   $('sTheme').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { setTheme(b.dataset.t); renderSettings(); });
+}
+
+
+/* ============ credit cards on Home ============ */
+function renderCC(){
+  const box = $('ccBox'); if (!box) return;
+  const credit = cardList().filter(c => c.type === 'credit');
+  const [a, b] = monthRange(state.hy, state.hm);
+  box.innerHTML = credit.map(c => {
+    const out = cardOutstanding(c.name);
+    const month = sum(spendIn(a, b).filter(e => payLabel(e.payment) === c.name));
+    return `<div class="cc"><span class="chipi" style="background:linear-gradient(135deg,${c.color},${c.color}aa)"></span>
+      <div class="t"><small>${esc(c.name)}</small><b class="num ${out > 0 ? '' : 'muted'}">OMR ${fmt(Math.max(out, 0))}</b>
+        <span>Outstanding · ${month ? `${fmt(month)} this month` : 'nothing this month'}${out < 0 ? ` · ${fmt(-out)} paid in advance` : ''}</span></div>
+      <button data-paycc="${esc(c.name)}">Pay bill</button></div>`;
+  }).join('');
+  box.querySelectorAll('[data-paycc]').forEach(btn => btn.onclick = () => openPayCard(btn.dataset.paycc));
+}
+function openPayCard(name){
+  const out = Math.max(cardOutstanding(name), 0);
+  const s = openSheet(`<div class="sheet-h"><h3>Pay ${esc(name)}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+    <div class="pv">
+      <div class="pv-top"><span class="ctile" style="width:44px;height:44px;background:${payColor(name)}22;color:${payColor(name)}">${ico('wallet', 20)}</span>
+        <label class="pv-amt"><span>OMR</span><input id="ccAmt" inputmode="decimal" value="${out ? out : ''}" placeholder="0.000"></label></div>
+      <div class="pv-grid"><label class="inp full"><span>Date paid</span><input id="ccDate" type="date" value="${todayStr()}"></label></div>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);padding:0 6px">This lowers the outstanding only. It is <b>not</b> counted as spending — your card purchases already were.</div>
+    <div class="row-btns"><button class="btn primary" id="ccSave">Save payment</button></div>`);
+  s.querySelector('#ccSave').onclick = async () => {
+    const amount = r3(parseFloat(s.querySelector('#ccAmt').value));
+    if (!(amount > 0)){ toast('Enter the amount you paid'); return; }
+    const item = { id: uid(), kind: 'transfer', amount, date: s.querySelector('#ccDate').value || todayStr(), payment: name, category: 'Card payment', description: 'Card bill paid', source: 'app' };
+    closeSheet(s);
+    state.expenses.push(Object.assign({ type: 'Transfer', _pending: true, created: new Date().toISOString() }, item)); render();
+    try{ await api('add', { items: [item] }); const e = state.expenses.find(x => x.id === item.id); if (e) delete e._pending; saveCache(); render(); toast(`Payment saved · ${name}`); }
+    catch(err){
+      if (isNetErr(err)){ state.pending.push({ items: [item] }); savePending(); saveCache(); syncLabel(); toast('No signal — saved, will sync later'); }
+      else { state.expenses = state.expenses.filter(x => x.id !== item.id); render(); toast('Not saved: ' + err.message); }
+    }
+  };
+}
+
+/* ============ payment methods (Settings) ============ */
+let cardDraft = null;
+function cardsSection(){
+  if (!cardDraft) cardDraft = cardList().map(c => ({ name: c.name, was: c.name, isDefault: !!c.isDefault, color: c.color || CARD_COLORS[0], type: c.type || 'debit', keywords: (c.keywords || []).join(', ') }));
+  return `<div class="group-t">Payment methods</div>
+    <div class="group" id="cardsBox">
+      ${cardDraft.map((c, i) => `<div class="cardrow" data-i="${i}">
+        <button class="dotb" data-color title="Change colour" style="background:${c.color}"></button>
+        <input data-name value="${esc(c.name)}" maxlength="40" placeholder="Card name">
+        <button class="mini ${c.type === 'credit' ? 'on' : ''}" data-credit>${c.type === 'credit' ? 'Credit' : 'Debit'}</button>
+        <button class="star ${c.isDefault ? 'on' : ''}" data-def title="Make default">★</button>
+        <button class="del" data-del aria-label="Delete">${ico('x', 16)}</button></div>`).join('')}
+      <div class="cardrow"><span class="dotb" style="background:${CASH.color}"></span><input value="Cash" disabled><span class="mini">Built in</span></div>
+      ${cardDraft.length < 7 ? `<button class="addcard" id="addCard">${ico('plus', 18, 2.4)} Add card</button>` : ''}
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin:8px 6px 0">★ = used when you don’t say how you paid · tap Debit/Credit to switch · credit cards show their outstanding on Home</div>
+    <div class="row-btns"><button class="btn primary" id="saveCards">Save payment methods</button></div>`;
+}
+function wireCards(){
+  const box = $('cardsBox'); if (!box) return;
+  const redraw = () => { const y = window.scrollY; renderSettings(); window.scrollTo(0, y); };
+  box.querySelectorAll('.cardrow[data-i]').forEach(row => {
+    const c = cardDraft[+row.dataset.i];
+    row.querySelector('[data-name]').oninput = e => { c.name = e.target.value; };
+    row.querySelector('[data-color]').onclick = () => { c.color = CARD_COLORS[(CARD_COLORS.indexOf(c.color) + 1) % CARD_COLORS.length]; redraw(); };
+    row.querySelector('[data-credit]').onclick = () => { c.type = c.type === 'credit' ? 'debit' : 'credit'; redraw(); };
+    row.querySelector('[data-def]').onclick = () => { cardDraft.forEach(x => x.isDefault = x === c); redraw(); };
+    row.querySelector('[data-del]').onclick = () => {
+      if (cardDraft.length === 1){ toast('Keep at least one card'); return; }
+      cardDraft.splice(+row.dataset.i, 1); if (!cardDraft.some(x => x.isDefault)) cardDraft[0].isDefault = true; redraw();
+    };
+  });
+  const add = $('addCard');
+  if (add) add.onclick = () => { cardDraft.push({ name: '', was: '', isDefault: false, color: CARD_COLORS[cardDraft.length % CARD_COLORS.length], type: 'debit', keywords: '' }); redraw(); setTimeout(() => { const ins = $('cardsBox').querySelectorAll('[data-name]'); ins[ins.length - 1].focus(); }, 50); };
+  $('saveCards').onclick = async () => {
+    const list = cardDraft.map(c => Object.assign({}, c, { name: c.name.trim() }));
+    if (list.some(c => !c.name)){ toast('Give every card a name'); return; }
+    const names = list.map(c => c.name.toLowerCase());
+    if (names.includes('cash')){ toast('“Cash” is already built in'); return; }
+    if (new Set(names).size !== names.length){ toast('Two cards have the same name'); return; }
+    try{
+      const j = await api('saveCards', { cards: list });
+      state.cards = j.cards; cardDraft = null; saveCache(); renderSettings(); toast('Payment methods saved');
+      // renamed cards: update past entries on this device too
+      list.forEach(c => { if (c.was && c.was !== c.name) state.expenses.forEach(e => { if (e.payment === c.was) e.payment = c.name; }); });
+      saveCache();
+    }catch(e){ toast(e.message === 'NOCONFIG' ? 'Connect your Sheet first' : isNetErr(e) ? 'You are offline — try again later' : e.message); }
+  };
 }
 
 /* ============ sheets ============ */
@@ -1059,24 +1292,36 @@ function openSheet(html){
 }
 function closeSheet(s){ if (s && s.parentNode){ if (s._onclose) s._onclose(); s.remove(); } }
 
-function catOptions(sel){ return state.categories.map(c => `<option ${c.name === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join(''); }
-function payToggle(cur){ return `<div class="paytog">${['Card','Cash'].map(p => `<button type="button" data-pay="${p}" class="${cur === p ? 'on' : ''}">${p}</button>`).join('')}</div>`; }
+function catOptions(sel, kind){ return (kind ? catsOf(kind) : state.categories).map(c => `<option ${c.name === sel ? 'selected' : ''}>${esc(c.name)}</option>`).join(''); }
+function payToggle(cur){ const c0 = payLabel(cur) || defaultPay(); return `<div class="paychips"><span class="pc-l">Paid with</span>${payMethods().map(c => `<button type="button" data-pay="${esc(c.name)}" class="${c0 === c.name ? 'on' : ''}"><i style="background:${c.color}"></i>${esc(c.name)}${c.isDefault ? ' <b>★</b>' : ''}</button>`).join('')}</div>`; }
 
 function openEdit(id){
   const e = state.expenses.find(x => x.id === id); if (!e) return;
-  let pay = e.payment || 'Card';
-  const s = openSheet(`<div class="sheet-h"><h3>Edit expense</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+  let pay = payLabel(e.payment) || defaultPay(), kind = isInc(e) ? 'income' : 'expense';
+  const s = openSheet(`<div class="sheet-h"><h3>Edit entry</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div class="pv">
-      <div class="pv-top"><span id="eTile">${ctile(e.category)}</span><label class="pv-amt"><span>OMR</span><input id="eAmt" inputmode="decimal" value="${e.amount}"></label></div>
+      <div class="kindseg" id="eKind" style="margin-bottom:12px"><button data-kind="expense">Expense</button><button data-kind="income" class="inc">Income</button></div>
+      <div class="pv-top"><span id="eTile">${ctile(e.category)}</span><label class="pv-amt"><span id="eCur">OMR</span><input id="eAmt" inputmode="decimal" value="${e.amount}"></label></div>
       <div class="pv-grid">
         <label class="inp full"><span>Description</span><input id="eDesc" value="${esc(e.description)}"></label>
-        <label class="inp"><span>Category</span><select id="eCat">${catOptions(e.category)}</select></label>
+        <label class="inp"><span id="eCatLbl">Category</span><select id="eCat"></select></label>
         <label class="inp"><span>Date</span><input id="eDate" type="date" value="${esc(e.date)}"></label>
-        <div class="full">${payToggle(pay)}</div>
+        <div class="full" id="ePay">${payToggle(pay)}</div>
       </div>
     </div>
     ${e.raw ? `<div style="font-size:13px;color:var(--muted);padding:0 6px 4px">You said: <b style="color:var(--ink2)">“${esc(e.raw)}”</b></div>` : ''}
     <div class="row-btns"><button class="btn danger" id="eDel">${ico('trash', 18)}</button><button class="btn primary" id="eSave" style="flex:3">Save changes</button></div>`);
+  const setKind = (k, cat) => {
+    kind = k;
+    s.querySelectorAll('#eKind [data-kind]').forEach(x => x.classList.toggle('on', x.dataset.kind === k));
+    s.querySelector('#eCat').innerHTML = catOptions(cat, k);
+    s.querySelector('#eCatLbl').textContent = k === 'income' ? 'Income type' : 'Category';
+    s.querySelector('#eCur').textContent = k === 'income' ? '+ OMR' : 'OMR';
+    s.querySelector('#ePay').classList.toggle('hide', k === 'income');
+    s.querySelector('#eTile').innerHTML = ctile(s.querySelector('#eCat').value);
+  };
+  setKind(kind, e.category);
+  s.querySelectorAll('#eKind [data-kind]').forEach(x => x.onclick = () => { if (x.dataset.kind !== kind) setKind(x.dataset.kind, x.dataset.kind === 'income' ? 'Other income' : 'Other'); });
   s.querySelector('#eCat').onchange = ev => s.querySelector('#eTile').innerHTML = ctile(ev.target.value);
   s.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { pay = b.dataset.pay; s.querySelectorAll('[data-pay]').forEach(x => x.classList.toggle('on', x === b)); });
   let armed = false;
@@ -1085,8 +1330,8 @@ function openEdit(id){
     closeSheet(s); removeExpense(id);
   };
   s.querySelector('#eSave').onclick = async () => {
-    const item = { id, amount: r3(parseFloat(s.querySelector('#eAmt').value)), category: s.querySelector('#eCat').value,
-      description: s.querySelector('#eDesc').value.trim(), date: s.querySelector('#eDate').value, payment: pay };
+    const item = { id, kind, amount: r3(parseFloat(s.querySelector('#eAmt').value)), category: s.querySelector('#eCat').value,
+      description: s.querySelector('#eDesc').value.trim(), date: s.querySelector('#eDate').value, payment: kind === 'income' ? '' : pay };
     if (!(item.amount > 0)){ toast('Amount must be more than 0'); return; }
     if (e._pending){ toast('Wait until it has synced'); return; }
     try{ const j = await api('update', { item }); Object.assign(e, j.item); saveCache(); closeSheet(s); render(); toast('Updated'); }
@@ -1099,23 +1344,41 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let cap = null, rec = null, listening = false, heard = '', inputSource = 'text';
 const aiRow = () => `<div class="cap-opts"><label class="toggle"><input type="checkbox" id="aiToggle" ${cfg.ai ? 'checked' : ''}> AI reading</label><span class="cap-hint" id="capHint">Card is used if you don’t say</span></div>`;
 /* mode 'voice' = big mic only; mode 'type' = text box only */
-function openCapture(mode){
+const EXAMPLES = { expense: ['karak 200 baisa','petrol 5 and lunch 2.4 cash','Lulu 12.5 yesterday','taxi 3 rial 500'],
+  income: ['salary 1200','sold old phone 45','borrowed 100 from Ravi','refund 12.5'] };
+function capTitle(){ const v = cap._mode === 'voice', inc = cap._kind === 'income'; return (v ? 'Speak ' : 'Type ') + (inc ? 'income' : 'an expense'); }
+function openCapture(mode, kind){
   if (cap) return;
   const voice = mode === 'voice' && !!SR;
-  cap = openSheet(`<div class="sheet-h"><h3>${voice ? 'Speak an expense' : 'Type an expense'}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+  cap = openSheet(`<div class="sheet-h"><h3 id="capTitle"></h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div id="capInput">
+      <div class="kindseg" id="capKind"><button data-k="expense">${ico('receipt', 16)} Expense</button><button data-k="income" class="inc">${ico('wallet', 16)} Income</button></div>
       ${voice ? `<div class="listen">
           <button class="bigmic" id="micBtn" aria-label="Start or stop listening">${ico('mic', 36, 2.2)}</button>
           <div class="wave" id="wave">${'<i></i>'.repeat(7)}</div>
-          <div class="live ph" id="live">Tap the mic and say what you spent</div>
+          <div class="live ph" id="live">Tap the mic and speak</div>
         </div>`
-      : `<div class="composer"><textarea id="say" rows="1" placeholder="e.g. Lulu groceries 12.5" enterkeyhint="done" autocomplete="off"></textarea><button class="send" id="goBtn" aria-label="Read it">${ico('up', 20, 2.4)}</button></div>`}
+      : `<div class="composer"><textarea id="say" rows="1" enterkeyhint="done" autocomplete="off"></textarea><button class="send" id="goBtn" aria-label="Read it">${ico('up', 20, 2.4)}</button></div>`}
       ${aiRow()}
-      ${voice ? '' : `<div class="examples">${['karak 200 baisa','petrol 5 and lunch 2.4 cash','Lulu 12.5 yesterday','taxi 3 rial 500'].map(x => `<button data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+      ${voice ? '' : `<div class="examples" id="examples"></div>`}
     </div>
     <div id="preview" class="hide"></div>`);
   cap._mode = voice ? 'voice' : 'type';
   cap._onclose = () => { stopListening(); cap = null; };
+  const setKind = k => {
+    cap._kind = k;
+    cap.querySelectorAll('#capKind [data-k]').forEach(x => x.classList.toggle('on', x.dataset.k === k));
+    cap.querySelector('#capTitle').textContent = capTitle();
+    cap.querySelector('#capHint').textContent = k === 'income' ? 'Borrowed money is kept apart from earnings' : 'Card is used if you don’t say';
+    const say = cap.querySelector('#say');
+    if (say){
+      say.placeholder = k === 'income' ? 'e.g. salary 1200' : 'e.g. Lulu groceries 12.5';
+      cap.querySelector('#examples').innerHTML = EXAMPLES[k].map(x => `<button data-ex="${esc(x)}">${esc(x)}</button>`).join('');
+      cap.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { say.value = b.dataset.ex; processText(b.dataset.ex, 'text'); });
+    }
+  };
+  cap.querySelectorAll('#capKind [data-k]').forEach(x => x.onclick = () => setKind(x.dataset.k));
+  setKind(kind === 'income' ? 'income' : 'expense');
   cap.querySelector('#aiToggle').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); if (cfg.ai && !cfg.url) toast('Connect your Sheet in Settings first — AI runs there'); };
   if (voice){
     cap.querySelector('#micBtn').onclick = toggleListening;
@@ -1126,13 +1389,12 @@ function openCapture(mode){
     say.addEventListener('input', () => { say.style.height = 'auto'; say.style.height = Math.min(say.scrollHeight, 110) + 'px'; });
     say.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); processText(say.value, 'text'); } });
     cap.querySelector('#goBtn').onclick = () => processText(say.value, 'text');
-    cap.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { say.value = b.dataset.ex; processText(b.dataset.ex, 'text'); });
     setTimeout(() => say.focus(), 300);
   }
 }
 function setLive(t, ph){ if (!cap) return; const l = cap.querySelector('#live'); if (!l) return; l.textContent = t; l.classList.toggle('ph', !!ph); }
 function stopListening(){ if (rec && listening){ try{ rec.stop(); }catch(e){} } }
-function switchToTyping(){ if (cap){ closeSheet(cap); } openCapture('type'); }
+function switchToTyping(){ const k = cap ? cap._kind : 'expense'; if (cap){ closeSheet(cap); } openCapture('type', k); }
 function toggleListening(){
   if (!cap || cap._mode !== 'voice') return;
   if (listening){ stopListening(); return; }
@@ -1172,6 +1434,7 @@ async function processText(text, source){
     catch(e){ toast(e.message === 'TIMEOUT' ? 'AI took too long — used basic reader' : 'AI not available — used basic reader'); }
   }
   if (!cap) return;
+  cap.querySelector('#capHint').textContent = cap._kind === 'income' ? 'Borrowed money is kept apart from earnings' : 'Card is used if you don’t say';
   const basic = localParse(text, state.categories, today);
   if (!items || !items.length) items = basic;
   if (via === 'ai'){
@@ -1182,7 +1445,19 @@ async function processText(text, source){
       if (!it.payment && b && b.payment) it.payment = b.payment;
     });
   }
-  items.forEach(it => { if (!it.payment) it.payment = 'Card'; });
+  const wantInc = cap._kind === 'income';
+  items.forEach(it => {
+    let k = it.kind || kindOfCat(it.category);
+    if (wantInc) k = 'income';                       // Income switch chosen: everything is income
+    if (k === 'income' && kindOfCat(it.category) !== 'income'){
+      const g = guessCategory(text, catsOf('income'));   // try income words only
+      it.category = g || 'Other income';
+    }
+    if (k === 'expense' && kindOfCat(it.category) === 'income') it.category = 'Other';
+    it.kind = k;
+    if (it.guess === undefined || kindOfCat(it.guess) !== k) it.guess = it.category;
+    if (k === 'income') it.payment = ''; else if (!it.payment) it.payment = defaultPay(); else it.payment = payLabel(it.payment);
+  });
   if (goBtn) goBtn.disabled = false;
   if (!items.length){ toast('Could not find an amount. Try “coffee 1.2”'); return; }
   state.preview = { raw: text, via, items: items.map(it => Object.assign({ id: uid() }, it)) };
@@ -1195,19 +1470,20 @@ function renderPreview(){
   cap.querySelector('#capInput').classList.toggle('hide', !!p);
   if (!p){ box.className = 'hide'; box.innerHTML = ''; return; }
   box.className = '';
-  cap.querySelector('.sheet-h h3').textContent = p.items.length > 1 ? `${p.items.length} expenses` : 'Check & save';
+  cap.querySelector('.sheet-h h3').textContent = p.items.length > 1 ? `${p.items.length} entries` : 'Check & save';
   box.innerHTML = `<div style="font-size:13px;color:var(--muted);margin:-4px 4px 12px">${p.via === 'ai' ? 'Read by AI' : 'Read'} from <b style="color:var(--ink2)">“${esc(p.raw.slice(0, 80))}”</b></div>` +
     p.items.map((it, i) => {
-      const need = !(it.amount > 0) || it.category === 'Other';
+      const need = !(it.amount > 0) || it.category === 'Other', inc = it.kind === 'income';
       return `<div class="pv ${need ? 'need' : ''}" data-i="${i}">
+        <div class="kindseg" style="margin-bottom:12px"><button data-kind="expense" class="${inc ? '' : 'on'}">Expense</button><button data-kind="income" class="inc ${inc ? 'on' : ''}">Income</button></div>
         <div class="pv-top"><span data-tile>${ctile(it.category)}</span>
-          <label class="pv-amt"><span>OMR</span><input inputmode="decimal" data-k="amount" value="${it.amount > 0 ? it.amount : ''}" placeholder="0.000"></label>
+          <label class="pv-amt"><span>${inc ? '+ OMR' : 'OMR'}</span><input inputmode="decimal" data-k="amount" value="${it.amount > 0 ? it.amount : ''}" placeholder="0.000"></label>
           ${p.items.length > 1 ? `<button class="pv-rm" data-rm="${i}" aria-label="Remove">${ico('x', 16)}</button>` : ''}</div>
         <div class="pv-grid">
           <label class="inp full"><span>Description</span><input data-k="description" value="${esc(it.description)}"></label>
-          <label class="inp"><span>Category</span><select data-k="category">${catOptions(it.category)}</select></label>
+          <label class="inp"><span>${inc ? 'Income type' : 'Category'}</span><select data-k="category">${catOptions(it.category, it.kind)}</select></label>
           <label class="inp"><span>Date</span><input type="date" data-k="date" value="${esc(it.date)}"></label>
-          <div class="full">${payToggle(it.payment)}</div>
+          ${inc ? (it.category === 'Borrowed' ? '<div class="full" style="font-size:12.5px;color:var(--amber);font-weight:600;padding:2px 4px">Borrowed money is shown separately — not counted as earnings</div>' : '') : `<div class="full">${payToggle(it.payment)}</div>`}
         </div></div>`;
     }).join('') +
     `<div class="row-btns"><button class="btn" id="pvBack">Back</button><button class="btn primary" id="pvSave" style="flex:2.2">Save${p.items.length > 1 ? ' all' : ''}</button></div>`;
@@ -1219,19 +1495,30 @@ function renderPreview(){
       el.classList.toggle('need', !(p.items[i].amount > 0) || p.items[i].category === 'Other');
     }));
     el.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { p.items[i].payment = b.dataset.pay; el.querySelectorAll('[data-pay]').forEach(x => x.classList.toggle('on', x === b)); });
+    el.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
+      const it = p.items[i], k = b.dataset.kind; if (it.kind === k) return;
+      it.kind = k;
+      it.category = k === 'income' ? (guessCategory(p.raw, catsOf('income')) || 'Other income') : (guessCategory(it.description || p.raw, catsOf('expense')) || 'Other');
+      it.guess = it.category; it.payment = k === 'income' ? '' : 'Card';
+      renderPreview();
+    });
+    el.querySelector('[data-k=category]').addEventListener('change', () => renderPreviewKeep(i));
   });
   box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { p.items.splice(+b.dataset.rm, 1); if (!p.items.length) state.preview = null; renderPreview(); });
-  box.querySelector('#pvBack').onclick = () => { state.preview = null; cap.querySelector('.sheet-h h3').textContent = 'Add expense'; renderPreview(); };
+  box.querySelector('#pvBack').onclick = () => { state.preview = null; cap.querySelector('.sheet-h h3').textContent = capTitle(); renderPreview(); };
   box.querySelector('#pvSave').onclick = savePreview;
 }
 
+function renderPreviewKeep(i){ const it = state.preview && state.preview.items[i]; if (it && it.kind === 'income') renderPreview(); }
+
 async function savePreview(){
   const p = state.preview;
-  if (p.items.find(it => !(it.amount > 0))){ toast('Every expense needs an amount'); return; }
+  if (p.items.find(it => !(it.amount > 0))){ toast('Every entry needs an amount'); return; }
   const src = inputSource + (p.via === 'ai' ? '+ai' : '');
   const items = p.items.map(it => ({ id: it.id, date: it.date || todayStr(), amount: r3(it.amount), category: it.category,
-    description: (it.description || '').trim(), payment: it.payment || 'Card', raw: p.raw, source: src }));
-  const learn = p.items.find(it => it.category !== it.guess && it.category !== 'Other' && keywordFrom(it.description));
+    description: (it.description || '').trim(), kind: it.kind === 'income' ? 'income' : 'expense',
+    payment: it.kind === 'income' ? '' : (it.payment || defaultPay()), raw: p.raw, source: src }));
+  const learn = p.items.find(it => it.category !== it.guess && it.category !== 'Other' && it.category !== 'Other income' && it.category !== 'Borrowed' && keywordFrom(it.description));
   state.preview = null; closeSheet(cap);
   items.forEach(it => state.expenses.push(Object.assign({ type: typeOf(it.category), _pending: true, created: new Date().toISOString() }, it)));
   const [y, m] = items[0].date.split('-').map(Number); state.hy = y; state.hm = m - 1;
@@ -1241,7 +1528,7 @@ async function savePreview(){
     await api('add', { items });
     items.forEach(it => { const e = state.expenses.find(x => x.id === it.id); if (e) delete e._pending; });
     saveCache(); syncLabel(); render();
-    if (learn) offerLearn(learn); else toast(items.length > 1 ? `${items.length} expenses saved` : `Saved · OMR ${fmt(items[0].amount)}`);
+    if (learn) offerLearn(learn); else toast(items.length > 1 ? `${items.length} entries saved` : `Saved · ${items[0].kind === 'income' ? '+' : ''}OMR ${fmt(items[0].amount)}`);
   }catch(e){
     if (isNetErr(e)){ state.pending.push({ items }); savePending(); saveCache(); state.online = false; syncLabel(); toast('No signal — saved, will sync later'); }
     else { state.expenses = state.expenses.filter(x => !items.some(it => it.id === x.id)); render(); toast('Not saved: ' + e.message); }
@@ -1289,6 +1576,7 @@ darkMQ.addEventListener && darkMQ.addEventListener('change', paintTheme);
 
 /* ============ navigation ============ */
 function go(tab){
+  if (tab === 'settings' && state.tab !== 'settings') cardDraft = null;
   state.tab = tab;
   ['home','activity','insights','settings'].forEach(t => $('v-' + t).classList.toggle('hide', t !== tab));
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -1306,6 +1594,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.ta
 $('fab').innerHTML = ico('mic', 28, 2.2);
 $('fab').onclick = () => openCapture('voice');
 $('typeBar').onclick = () => openCapture('type');
+$('hEarnBox').onclick = () => openCapture('type', 'income');
 document.querySelectorAll('[data-ico]').forEach(s => s.innerHTML = ico(s.dataset.ico, 22));
 $('icoKb').innerHTML = ico('kb', 20); $('icoSearch').innerHTML = ico('search', 18); $('icoCal').innerHTML = ico('cal', 16); $('icoSort').innerHTML = ico('sort', 16); $('qClear').innerHTML = ico('x', 16);
 $('hPrev').innerHTML = ico('chevL', 18, 2.4); $('hNext').innerHTML = ico('chevR', 18, 2.4);
