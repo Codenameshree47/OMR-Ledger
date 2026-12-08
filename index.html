@@ -358,14 +358,72 @@ function splitItems(s){
   if (carry){ if (out.length) out[out.length-1] += ' and ' + carry; else out.push(carry); }
   return out;
 }
+/* Built-in words on top of the Sheet's keywords. Words in the Sheet win when both match equally. */
+const EXTRA_KW = {
+  'Groceries': 'rice, atta, flour, dal, oil, sugar, salt, bread, butter, ghee, curd, yogurt, laban, paneer, cheese, onion, tomato, potato, vegetable, fruit, banana, apple, spices, masala, water bottle, drinking water, eggs, detergent, tissue, dishwash, cleaning, al meera, spar, sultan center, grand hyper, safari, spark, supermarket, hyper, baqala, grocery shop, provisions',
+  'Food & dining': 'sandwich, burger, falafel, mandi, kabsa, paratha, parotta, dosa, idli, vada, thali, meal, meals, samosa, chai, tea, coffee, ice cream, dessert, cake, bakery, pastry, croissant, donut, noodles, fried rice, pasta, kfc, mcdonalds, mcdonald, starbucks, tim hortons, costa, subway, pizza hut, dominos, hardees, burger king, kebab, grill, chicken, canteen, mess, tiffin, food, takeaway, keeta, deliveroo, shake, smoothie, chips, chocolate, sweets, mithai, puff, karak',
+  'Transport': 'shell, al maha, oomco, oman oil, petrol pump, cab, ride, bus ticket, metro, fare, diesel',
+  'Car': 'mechanic, garage, puncture, car battery, wheel alignment, tinting, service centre, service center, registration renewal',
+  'Utilities': 'awasr, friendi, renna, data pack, top up, topup, electricity bill, water bill, internet bill, phone bill, sim',
+  'Health & fitness': 'tablet, tablets, vitamin, vitamins, dentist, dental, lab test, blood test, physio, medical, badr al samaa, aster, kims, starcare, gym fee, eye test',
+  'Personal care': 'shampoo, soap, perfume, deodorant, shaving, grooming, spa, massage, face wash, cream, hair oil, nail',
+  'Shopping': 'shirt, t-shirt, tshirt, jeans, trouser, trousers, dress, bag, phone case, charger, cable, headphones, earphones, earbuds, ikea, home centre, centrepoint, max fashion, splash, lifestyle, h&m, zara, decathlon, sharaf dg, extra stores, gift card, kitchen, utensils, bedsheet, pillow, furniture',
+  'Subscriptions': 'prime, amazon prime, apple music, google one, disney, shahid, anghami, membership renewal',
+  'Family support': 'lulu exchange, western union, money transfer, sent money, send money, transfer home, remit',
+  'Insurance': 'dhofar insurance, takaful, premium',
+  'Travel': 'oman air, salam air, salamair, indigo, air india, emirates, flydubai, booking com, agoda, luggage, baggage, border fee, airport',
+  'Education': 'kindle, coursera, certification, exam fee, pmi, tuition, stationery, notebook',
+  'Gifts & social': 'cinema, movie, vox, novo, bowling, outing, birthday, treat, eid, diwali'
+};
 function guessCategory(text, cats){
   const s = ' ' + text.toLowerCase() + ' ';
   let best = null, len = 0;
-  for (const c of cats) for (const k of c.keywords){
-    if (!k || k.length <= len) continue;
-    if (new RegExp('\\b' + reEsc(k) + '(?:s|es)?\\b').test(s)){ best = c.name; len = k.length; }
+  const test = k => new RegExp('\\b' + reEsc(k) + '(?:s|es)?\\b').test(s);
+  for (const c of cats) for (const k of c.keywords){            // your Sheet keywords first
+    if (k && k.length > len && test(k)){ best = c.name; len = k.length; }
+  }
+  for (const c of cats){                                          // then built-in words (only strictly longer matches)
+    const extra = EXTRA_KW[c.name]; if (!extra) continue;
+    for (const k of extra.split(',').map(x => x.trim()).filter(Boolean))
+      if (k.length > len && test(k)){ best = c.name; len = k.length; }
   }
   return best;
+}
+/* Dates: "6 dec", "dec 6", "6th of december", "on the 6th", "last friday", "on monday" */
+const MON = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+const WDAY = {sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6};
+function findDate(s, today){
+  const [ty, tm] = today.split('-').map(Number);
+  const mk = (y, m, d) => {                                     // m is 0-based; if in the future, assume last year
+    const last = new Date(Date.UTC(y, m+1, 0)).getUTCDate();
+    if (d < 1 || d > last) return null;
+    let iso = `${y}-${pad(m+1)}-${pad(d)}`;
+    if (iso > today) iso = `${y-1}-${pad(m+1)}-${pad(d)}`;
+    return iso;
+  };
+  const monRe = '(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*';
+  let m = s.match(new RegExp('\\b(?:on\\s+)?(?:the\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + monRe + '\\b'));
+  if (m){ const d = mk(ty, MON[m[2]], +m[1]); if (d) return { date:d, cut:m[0] }; }
+  m = s.match(new RegExp('\\b(?:on\\s+)?' + monRe + '\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b'));
+  if (m){ const d = mk(ty, MON[m[1]], +m[2]); if (d) return { date:d, cut:m[0] }; }
+  m = s.match(/\b(?:on\s+)?(?:the\s+)?(\d{1,2})(st|nd|rd|th)\b/);
+  if (m){
+    let d = mk(ty, tm-1, +m[1]);
+    if (d && d.slice(0,4) !== String(ty)) d = null;
+    if (!d || `${ty}-${pad(tm)}-${pad(+m[1])}` > today){       // "on the 28th" said on the 8th -> last month
+      const pm = tm === 1 ? 11 : tm - 2, py = tm === 1 ? ty - 1 : ty;
+      d = mk(py, pm, +m[1]);
+    }
+    if (d) return { date:d, cut:m[0] };
+  }
+  m = s.match(/\b(last\s+|on\s+|this\s+past\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/);
+  if (m){
+    const now = new Date(toUTC(today)).getUTCDay();
+    let back = (now - WDAY[m[2]] + 7) % 7;
+    if (back === 0 && /last/.test(m[1] || '')) back = 7;
+    return { date: addDays(today, -back), cut:m[0] };
+  }
+  return null;
 }
 const FILLER = /\b(spent|spend|paid|pay|for|on|at|from|bought|buy|purchased?|got|rials?|riyals?|omr|ro|baisa|baiza|the|a|an|of|i|my|to|today|some|worth|around|about|cost|costs|was|is)\b/g;
 function parseSegment(seg, cats, today){
@@ -373,6 +431,7 @@ function parseSegment(seg, cats, today){
   let date = today;
   if (/\bday before yesterday\b/.test(s)){ date = addDays(today,-2); s = s.replace(/\bday before yesterday\b/,' '); }
   else if (/\byesterday\b/.test(s)){ date = addDays(today,-1); s = s.replace(/\byesterday\b/,' '); }
+  else { const fd = findDate(s, today); if (fd){ date = fd.date; s = s.replace(fd.cut, ' '); } }
   let payment = '';
   if (/\b(credit card|debit card|card|visa|mastercard|apple pay|online)\b/.test(s)) payment = 'Card';
   else if (/\bcash\b/.test(s)) payment = 'Cash';
