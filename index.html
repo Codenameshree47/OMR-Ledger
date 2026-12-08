@@ -292,6 +292,14 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .row-btns{display:flex;gap:10px;margin-top:14px}
 .row-btns .btn{flex:1}
 
+/* type bar (Home) */
+.typebar{display:flex;align-items:center;gap:12px;width:100%;height:56px;margin-top:14px;padding:0 16px 0 8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;transition:transform .15s}
+.typebar:active{transform:scale(.985)}
+.typebar .kb{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--g-soft);color:var(--g2);flex:none}
+:root[data-theme="dark"] .typebar .kb{color:var(--mint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .typebar .kb{color:var(--mint)}}
+.typebar .ph{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--muted)}
+.typebar .eg{font-size:12px;font-weight:600;color:var(--muted);opacity:.7;white-space:nowrap}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%) translateY(16px);opacity:0;visibility:hidden;
   width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);padding:12px 14px 12px 16px;border-radius:16px;font-size:14px;font-weight:600;
@@ -349,6 +357,8 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
         <div><span>Top</span><b id="hTop">—</b></div>
       </div>
     </section>
+
+    <button class="typebar" id="typeBar"><span class="kb" id="icoKb"></span><span class="ph">Type an expense…</span><span class="eg">e.g. Lulu 12.5</span></button>
 
     <section class="card" id="homeDonut"></section>
 
@@ -678,6 +688,7 @@ const ICONS = {
   sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+  kb:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
   receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'
 };
 const ico = (n, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ICONS.dots}</svg>`;
@@ -1079,53 +1090,66 @@ function openEdit(id){
 /* ============ capture (voice / text) ============ */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let cap = null, rec = null, listening = false, heard = '', inputSource = 'text';
-function openCapture(autoListen){
+const aiRow = () => `<div class="cap-opts"><label class="toggle"><input type="checkbox" id="aiToggle" ${cfg.ai ? 'checked' : ''}> AI reading</label><span class="cap-hint" id="capHint">Card is used if you don’t say</span></div>`;
+/* mode 'voice' = big mic only; mode 'type' = text box only */
+function openCapture(mode){
   if (cap) return;
-  cap = openSheet(`<div class="sheet-h"><h3>Add expense</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
+  const voice = mode === 'voice' && !!SR;
+  cap = openSheet(`<div class="sheet-h"><h3>${voice ? 'Speak an expense' : 'Type an expense'}</h3><button class="closeb" data-close>${ico('x', 18)}</button></div>
     <div id="capInput">
-      <div class="listen">
-        <button class="bigmic" id="micBtn" aria-label="Start or stop listening">${ico('mic', 36, 2.2)}</button>
-        <div class="wave" id="wave">${'<i></i>'.repeat(7)}</div>
-        <div class="live ph" id="live">${SR ? 'Tap the mic and say what you spent' : 'Type below, or use the 🎤 on your keyboard'}</div>
-      </div>
-      <div class="composer"><textarea id="say" rows="1" placeholder="e.g. Lulu groceries 12.5" enterkeyhint="done" autocomplete="off"></textarea><button class="send" id="goBtn" aria-label="Read it">${ico('up', 20, 2.4)}</button></div>
-      <div class="cap-opts"><label class="toggle"><input type="checkbox" id="aiToggle" ${cfg.ai ? 'checked' : ''}> AI reading</label><span class="cap-hint" id="capHint">Card is used if you don’t say</span></div>
-      <div class="examples">${['karak 200 baisa','petrol 5 and lunch 2.4 cash','Lulu 12.5 yesterday','taxi 3 rial 500'].map(x => `<button data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      ${voice ? `<div class="listen">
+          <button class="bigmic" id="micBtn" aria-label="Start or stop listening">${ico('mic', 36, 2.2)}</button>
+          <div class="wave" id="wave">${'<i></i>'.repeat(7)}</div>
+          <div class="live ph" id="live">Tap the mic and say what you spent</div>
+        </div>`
+      : `<div class="composer"><textarea id="say" rows="1" placeholder="e.g. Lulu groceries 12.5" enterkeyhint="done" autocomplete="off"></textarea><button class="send" id="goBtn" aria-label="Read it">${ico('up', 20, 2.4)}</button></div>`}
+      ${aiRow()}
+      ${voice ? '' : `<div class="examples">${['karak 200 baisa','petrol 5 and lunch 2.4 cash','Lulu 12.5 yesterday','taxi 3 rial 500'].map(x => `<button data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
     </div>
     <div id="preview" class="hide"></div>`);
+  cap._mode = voice ? 'voice' : 'type';
   cap._onclose = () => { stopListening(); cap = null; };
-  const say = cap.querySelector('#say');
-  say.addEventListener('input', () => { say.style.height = 'auto'; say.style.height = Math.min(say.scrollHeight, 110) + 'px'; });
-  say.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); processText(say.value, 'text'); } });
-  cap.querySelector('#goBtn').onclick = () => processText(say.value, 'text');
-  cap.querySelector('#micBtn').onclick = toggleListening;
   cap.querySelector('#aiToggle').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); if (cfg.ai && !cfg.url) toast('Connect your Sheet in Settings first — AI runs there'); };
-  cap.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { say.value = b.dataset.ex; processText(b.dataset.ex, 'text'); });
-  if (autoListen && SR) setTimeout(toggleListening, 250); else if (!SR) setTimeout(() => say.focus(), 300);
+  if (voice){
+    cap.querySelector('#micBtn').onclick = toggleListening;
+    setTimeout(toggleListening, 250);
+  } else {
+    if (mode === 'voice') toast('Voice isn’t supported in this browser — type instead, or use the 🎤 on your keyboard', null, null, 4500);
+    const say = cap.querySelector('#say');
+    say.addEventListener('input', () => { say.style.height = 'auto'; say.style.height = Math.min(say.scrollHeight, 110) + 'px'; });
+    say.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); processText(say.value, 'text'); } });
+    cap.querySelector('#goBtn').onclick = () => processText(say.value, 'text');
+    cap.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { say.value = b.dataset.ex; processText(b.dataset.ex, 'text'); });
+    setTimeout(() => say.focus(), 300);
+  }
 }
-function setLive(t, ph){ if (!cap) return; const l = cap.querySelector('#live'); l.textContent = t; l.classList.toggle('ph', !!ph); }
+function setLive(t, ph){ if (!cap) return; const l = cap.querySelector('#live'); if (!l) return; l.textContent = t; l.classList.toggle('ph', !!ph); }
 function stopListening(){ if (rec && listening){ try{ rec.stop(); }catch(e){} } }
+function switchToTyping(){ if (cap){ closeSheet(cap); } openCapture('type'); }
 function toggleListening(){
-  if (!cap) return;
-  if (!SR){ cap.querySelector('#say').focus(); toast('Use the 🎤 on your keyboard to dictate'); return; }
+  if (!cap || cap._mode !== 'voice') return;
   if (listening){ stopListening(); return; }
   rec = new SR(); rec.lang = cfg.lang || 'en-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
   heard = '';
-  rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; heard = t; setLive(t); if (cap) cap.querySelector('#say').value = t; };
+  rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; heard = t; setLive(t); };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){ setLive('Mic not allowed here — use the 🎤 on your keyboard', true); cap && cap.querySelector('#say').focus(); }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+      setLive('Mic is blocked here', true);
+      toast('Mic blocked — allow it in the browser, or type instead', 'Type', switchToTyping, 6000);
+    }
     else if (e.error === 'no-speech') setLive('Didn’t catch that — tap the mic and try again', true);
     else if (e.error !== 'aborted') toast('Mic: ' + e.error);
   };
   rec.onend = () => {
     listening = false;
-    if (cap){ cap.querySelector('#micBtn').classList.remove('on'); cap.querySelector('#wave').classList.remove('on'); }
-    if (heard.trim() && cap) processText(heard.trim(), 'voice');
+    if (cap && cap._mode === 'voice'){ cap.querySelector('#micBtn').classList.remove('on'); cap.querySelector('#wave').classList.remove('on'); }
+    const said = heard.trim(); heard = '';
+    if (said && cap) processText(said, 'voice');
   };
   try{
     rec.start(); listening = true;
     cap.querySelector('#micBtn').classList.add('on'); cap.querySelector('#wave').classList.add('on'); setLive('Listening…', true);
-  }catch(e){ cap.querySelector('#say').focus(); }
+  }catch(e){ switchToTyping(); }
 }
 
 async function processText(text, source){
@@ -1134,7 +1158,7 @@ async function processText(text, source){
   inputSource = source || 'text';
   const today = todayStr();
   let items = null, via = 'basic';
-  const goBtn = cap.querySelector('#goBtn'); goBtn.disabled = true;
+  const goBtn = cap.querySelector('#goBtn'); if (goBtn) goBtn.disabled = true;
   if (cfg.ai && cfg.url && navigator.onLine){
     cap.querySelector('#capHint').textContent = 'AI is reading it…';
     try{ items = (await api('parse', { text, today })).items; via = 'ai'; }
@@ -1152,7 +1176,7 @@ async function processText(text, source){
     });
   }
   items.forEach(it => { if (!it.payment) it.payment = 'Card'; });
-  goBtn.disabled = false;
+  if (goBtn) goBtn.disabled = false;
   if (!items.length){ toast('Could not find an amount. Try “coffee 1.2”'); return; }
   state.preview = { raw: text, via, items: items.map(it => Object.assign({ id: uid() }, it)) };
   renderPreview();
@@ -1273,9 +1297,10 @@ function render(){
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.tab));
 $('fab').innerHTML = ico('mic', 28, 2.2);
-$('fab').onclick = () => openCapture(true);
+$('fab').onclick = () => openCapture('voice');
+$('typeBar').onclick = () => openCapture('type');
 document.querySelectorAll('[data-ico]').forEach(s => s.innerHTML = ico(s.dataset.ico, 22));
-$('icoSearch').innerHTML = ico('search', 18); $('icoCal').innerHTML = ico('cal', 16); $('icoSort').innerHTML = ico('sort', 16); $('qClear').innerHTML = ico('x', 16);
+$('icoKb').innerHTML = ico('kb', 20); $('icoSearch').innerHTML = ico('search', 18); $('icoCal').innerHTML = ico('cal', 16); $('icoSort').innerHTML = ico('sort', 16); $('qClear').innerHTML = ico('x', 16);
 $('hPrev').innerHTML = ico('chevL', 18, 2.4); $('hNext').innerHTML = ico('chevR', 18, 2.4);
 $('iPrev').innerHTML = ico('chevL', 18, 2.4); $('iNext').innerHTML = ico('chevR', 18, 2.4);
 $('hPrev').onclick = () => { if (--state.hm < 0){ state.hm = 11; state.hy--; } renderHome(); };
