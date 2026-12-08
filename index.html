@@ -1382,7 +1382,7 @@ function openCapture(mode, kind){
   cap.querySelector('#aiToggle').onchange = e => { cfg.ai = e.target.checked; LS.set('ol.cfg', cfg); if (cfg.ai && !cfg.url) toast('Connect your Sheet in Settings first — AI runs there'); };
   if (voice){
     cap.querySelector('#micBtn').onclick = toggleListening;
-    setTimeout(toggleListening, 250);
+    toggleListening();   // start inside the same tap (iOS needs this)
   } else {
     if (mode === 'voice') toast('Voice isn’t supported in this browser — type instead, or use the 🎤 on your keyboard', null, null, 4500);
     const say = cap.querySelector('#say');
@@ -1393,32 +1393,56 @@ function openCapture(mode, kind){
   }
 }
 function setLive(t, ph){ if (!cap) return; const l = cap.querySelector('#live'); if (!l) return; l.textContent = t; l.classList.toggle('ph', !!ph); }
-function stopListening(){ if (rec && listening){ try{ rec.stop(); }catch(e){} } }
+function stopListening(){ if (rec) killRec(); }
 function switchToTyping(){ const k = cap ? cap._kind : 'expense'; if (cap){ closeSheet(cap); } openCapture('type', k); }
+/* iOS Safari can hang on a second recognition session. So: start only inside a tap, one session at a time,
+   always abort the old one, and use a watchdog that gives up if the mic never really starts. */
+let recBusy = false, recWatch = null, audioOn = false;
+function killRec(){
+  clearTimeout(recWatch);
+  const r = rec; rec = null; listening = false; audioOn = false;
+  if (r){ r.onresult = r.onerror = r.onend = r.onaudiostart = r.onstart = null; try{ r.abort(); }catch(e){} }
+  setTimeout(() => { recBusy = false; }, 350);   // give iOS a moment to release the mic
+}
+function micUi(on){ if (cap && cap._mode === 'voice'){ cap.querySelector('#micBtn').classList.toggle('on', on); cap.querySelector('#wave').classList.toggle('on', on && audioOn); } }
 function toggleListening(){
   if (!cap || cap._mode !== 'voice') return;
-  if (listening){ stopListening(); return; }
-  rec = new SR(); rec.lang = cfg.lang || 'en-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-  heard = '';
-  rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; heard = t; setLive(t); };
-  rec.onerror = e => {
+  if (listening){ try{ rec && rec.stop(); }catch(e){ killRec(); micUi(false); } return; }
+  if (recBusy){ setLive('One moment — tap the mic again', true); return; }
+  recBusy = true; heard = ''; audioOn = false;
+  const r = new SR(); rec = r;
+  r.lang = cfg.lang || 'en-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  r.onaudiostart = () => { if (rec !== r) return; audioOn = true; clearTimeout(recWatch); micUi(true); setLive('Listening…', true);
+    recWatch = setTimeout(() => { if (rec === r && !heard){ try{ r.stop(); }catch(e){} } }, 9000); };   // stop if nothing said for 9 s
+  r.onresult = e => { if (rec !== r) return; let t = ''; for (const x of e.results) t += x[0].transcript; heard = t; setLive(t); };
+  r.onerror = e => {
+    if (rec !== r) return;
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){
       setLive('Mic is blocked here', true);
-      toast('Mic blocked — allow it in the browser, or type instead', 'Type', switchToTyping, 6000);
+      toast('Mic blocked — allow it in Safari settings, or type instead', 'Type', switchToTyping, 6000);
     }
     else if (e.error === 'no-speech') setLive('Didn’t catch that — tap the mic and try again', true);
-    else if (e.error !== 'aborted') toast('Mic: ' + e.error);
+    else if (e.error !== 'aborted') setLive('Mic problem (' + e.error + ') — tap to try again', true);
   };
-  rec.onend = () => {
-    listening = false;
-    if (cap && cap._mode === 'voice'){ cap.querySelector('#micBtn').classList.remove('on'); cap.querySelector('#wave').classList.remove('on'); }
+  r.onend = () => {
+    if (rec !== r) return;
     const said = heard.trim(); heard = '';
+    killRec(); micUi(false);
     if (said && cap) processText(said, 'voice');
+    else if (cap && !said) { const l = cap.querySelector('#live'); if (l && l.textContent === 'Listening…') setLive('Tap the mic and speak', true); }
   };
   try{
-    rec.start(); listening = true;
-    cap.querySelector('#micBtn').classList.add('on'); cap.querySelector('#wave').classList.add('on'); setLive('Listening…', true);
-  }catch(e){ switchToTyping(); }
+    r.start(); listening = true;
+    micUi(true); setLive('Starting mic…', true);
+    // watchdog: if the mic hasn't really started in 2.5 s, iOS is stuck — reset and ask for a tap
+    recWatch = setTimeout(() => {
+      if (rec === r && !audioOn){
+        killRec(); micUi(false);
+        setLive('Mic didn’t start — tap the mic to try again', true);
+        toast('Mic didn’t start. Tap the mic again, or type instead', 'Type', switchToTyping, 6000);
+      }
+    }, 2500);
+  }catch(e){ killRec(); micUi(false); setLive('Mic didn’t start — tap the mic to try again', true); }
 }
 
 async function processText(text, source){
